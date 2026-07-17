@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Course Payment</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f8f9fc;
+            font-family:'Poppins',sans-serif;
+        }
+
+        .header{
+            background:linear-gradient(90deg,#4F46E5,#7C3AED);
+            color:white;
+            text-align:center;
+            padding:40px;
+            margin-bottom:40px;
+        }
+
+        .payment-card{
+            max-width:600px;
+            margin:auto;
+            background:white;
+            border:none;
+            border-radius:20px;
+            box-shadow:0 10px 25px rgba(0,0,0,.08);
+            padding:35px;
+        }
+
+        .course-name{
+            color:#4F46E5;
+            font-weight:600;
+        }
+
+        .fee{
+            color:#198754;
+            font-size:28px;
+            font-weight:700;
+        }
+
+        .btn{
+            border-radius:12px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>Course Payment</h1>
+
+    <p>Complete your enrollment securely</p>
+
+</div>
+
+<div class="container">
+
+<div class="payment-card text-center">
+
+    <h3 class="course-name">
+
+        {{ course.title }}
+
+    </h3>
+
+    <hr>
+
+    <p>
+
+        <strong>Course Fee</strong>
+
+    </p>
+
+    <div class="fee">
+
+        ₹{{ course.fee }}
+
+    </div>
+
+    <p class="text-muted mt-3">
+
+        Click the button below to complete your enrollment.
+
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            class="btn btn-success btn-lg w-100">
+
+            💳 Pay Now
+
+        </button>
+
+    </form>
+
+    <a href="{% url 'course_detail' course.id %}"
+
+       class="btn btn-outline-secondary w-100 mt-3">
+
+        Cancel
+
+    </a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

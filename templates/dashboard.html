@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+    <h2 class="fw-bold text-primary">Welcome, {{ request.user.username }} 👋</h2>
+    <p class="text-muted">Choose a module to continue</p>
+</div>
+
+<!-- Profile Card -->
+<div class="card p-4 mb-5">
+    <h4 class="mb-3">My Profile</h4>
+
+    <div class="row">
+        <div class="col-md-6">
+            <p><strong>Email:</strong> {{ request.user.email }}</p>
+            <p><strong>Phone:</strong> {{ request.user.phone }}</p>
+        </div>
+
+        <div class="col-md-6">
+            <p><strong>Age:</strong> {{ request.user.age }}</p>
+            <p><strong>Address:</strong> {{ request.user.address }}</p>
+        </div>
+    </div>
+</div>
+
+<h3 class="mb-4 text-center">System Modules</h3>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <h1>👤</h1>
+            <h5>Profile</h5>
+            <p class="text-muted">View and edit your profile.</p>
+            <a href="{% url 'profile' %}" class="btn btn-primary">Open</a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <h1>⭐</h1>
+            <h5>Add Skill</h5>
+            <p class="text-muted">Share your skills with others.</p>
+            <a href="{% url 'add_skill' %}" class="btn btn-primary">Open</a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <h1>📚</h1>
+            <h5>Courses</h5>
+            <p class="text-muted">Browse and enroll in courses.</p>
+            <a href="{% url 'view_courses' %}" class="btn btn-primary">Open</a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <h1>➕</h1>
+            <h5>Add Course</h5>
+            <p class="text-muted">Create a new course.</p>
+            <a href="{% url 'add_course' %}" class="btn btn-primary">Open</a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <h1>🔍</h1>
+            <h5>Search Skills</h5>
+            <p class="text-muted">Find skilled community members.</p>
+            <a href="{% url 'search_skill' %}" class="btn btn-primary">Open</a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <h1>💬</h1>
+            <h5>Inbox</h5>
+            <p class="text-muted">Chat with learners and mentors.</p>
+            <a href="{% url 'inbox' %}" class="btn btn-primary">Open</a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <h1>🎯</h1>
+            <h5>Recommendations</h5>
+            <p class="text-muted">Recommended courses for you.</p>
+            <a href="{% url 'recommendations' %}" class="btn btn-primary">Open</a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-4">
+            <h1>🚪</h1>
+            <h5>Logout</h5>
+            <p class="text-muted">Sign out of your account.</p>
+            <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+
+    {% if request.user.is_superuser %}
+    <div class="col-md-12">
+        <div class="card text-center p-4">
+            <h3>⚙️ Admin Dashboard</h3>
+            <p>Manage users, courses and platform activities.</p>
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-dark">
+                Open Admin Dashboard
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
