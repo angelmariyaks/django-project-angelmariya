@@ -9,8 +9,11 @@ SECRET_KEY = 'django-insecure-change-this-to-your-own-secret-key'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [
+    "skill-sharing-project.onrender.com",
+    "127.0.0.1",
+    "localhost",
+]
 # Application definition
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -86,12 +89,13 @@ USE_I18N = True
 USE_TZ = True
 
 # Static files
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'user_management.Register'
